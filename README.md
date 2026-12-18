@@ -141,12 +141,6 @@ SKALA = 0          # ukuran piksel di layar; 0 = otomatis
 └── assets/           # GIF pratinjau untuk README
 ```
 
----
-
-## ⚠️ Masalah yang diketahui
-
-Menekan <kbd>M</kbd> saat ini memunculkan `AttributeError: 'App' object has no attribute 'hint'` dan **animasinya berhenti**. Label petunjuk di bawah jendela sudah dinonaktifkan, tapi kode musik masih mencoba memperbaruinya. Untuk sementara, rekam tanpa musik bawaan dan tambahkan musik saat mengedit.
-
 <div align="center">
 
 ---

@@ -870,6 +870,7 @@ class App:
         # self.hint = tk.Label(root, text=self.HINT.format('mati'), bg='#07060c', fg='#6a6290',
         #                      font=('Courier New', 9), pady=5)
         # self.hint.pack(fill='x')
+        self.hint = None              # label petunjuk dimatikan; lihat set_hint()
         self.header = b'P6 %d %d 255\n' % (W, H)
 
         self.music_on = False
@@ -890,19 +891,23 @@ class App:
         if self.scene.t > T_REPLAY:
             self.scene.reset()
 
+    def set_hint(self, text):
+        if self.hint is not None:
+            self.hint.config(text=text)
+
     def toggle_music(self, _e=None):
         if self.winsound is None:
-            self.hint.config(text='musik hanya tersedia di Windows    R = ulang    Esc = keluar')
+            self.set_hint('musik hanya tersedia di Windows    R = ulang    Esc = keluar')
             return
         self.music_on = not self.music_on
         if self.music_on:
             if self.music_state == 'none':
                 self.music_state = 'building'
                 threading.Thread(target=self._build_music, daemon=True).start()
-            self.hint.config(text=self.HINT.format('menyiapkan...' if self.music_state != 'ready' else 'nyala'))
+            self.set_hint(self.HINT.format('menyiapkan...' if self.music_state != 'ready' else 'nyala'))
         else:
             self.stop_music()
-            self.hint.config(text=self.HINT.format('mati'))
+            self.set_hint(self.HINT.format('mati'))
 
     def _build_music(self):
         try:
@@ -942,12 +947,12 @@ class App:
                 try:
                     ws.PlaySound(MUSIC_PATH, ws.SND_FILENAME | ws.SND_ASYNC | ws.SND_LOOP | ws.SND_NODEFAULT)
                     self.music_playing = True
-                    self.hint.config(text=self.HINT.format('nyala'))
+                    self.set_hint(self.HINT.format('nyala'))
                 except Exception:
                     self.music_state = 'error'
             if self.music_state == 'error':
                 self.music_on = False
-                self.hint.config(text='musik gagal diputar    R = ulang    Esc = keluar')
+                self.set_hint('musik gagal diputar    R = ulang    Esc = keluar')
 
         self.due += 1 / 30
         now = time.perf_counter()
